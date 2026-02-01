@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>ĐĂNG NHẬP</title>
+		<link href="style/default.css" type="text/css" rel="stylesheet">
+ 
+</head>
+
+<body>
+<div class="container">
+<div class="login-box">	
+	<img src="image/Logo Musica.png" width="350" height="350" class="logo">
+    <h2>ĐĂNG NHẬP</h2>
+
+    <input type="text" id="username" placeholder="Tên đăng nhập">
+    <input type="password" id="password" placeholder="Mật khẩu">
+	<p class="register">
+            Bạn chưa có tài khoản? <a href="dangky.html">Đăng ký</a>
+        </p>
+    <button onclick="login()">Đăng nhập</button>
+
+    <div class="message" id="message">
+	</div>
+</div>
+</div>
+<script>
+	 function login() {
+        // TÀI KHOẢN - DỄ THAY ĐỔI
+        const correctUser = "admin";
+        const correctPass = "123456";
+
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+        let message = document.getElementById("message");
+
+        if (user === correctUser && pass === correctPass) {
+            message.style.color = "green";
+            message.innerHTML = "Đăng nhập thành công!";
+			message.style.fontFamily = "cambria";
+			message.style.fontSize = "18px";
+			message.style.fontWeight = "bold";
+
+            // CHUYỂN TRANG SAU KHI ĐĂNG NHẬP
+            setTimeout(() => {
+                window.location.href = "home.html";
+            }, 1000);
+
+        } else {
+            message.style.color = "red";
+            message.innerHTML = "Sai tài khoản hoặc mật khẩu!";
+			message.style.fontFamily = "cambria";
+			message.style.fontSize = "18px";
+			message.style.fontWeight = "bold";
+		}
+        }
+    </script>
+</body>
+</html>
